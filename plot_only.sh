@@ -12,4 +12,5 @@ if [[ -z "${FF_PYTHON:-}" ]]; then
 fi
 export FF_PYTHON
 "$FF_PYTHON" sync_plot_inputs.py
+mkdir -p ff_three_sets/output
 "$FF_PYTHON" ff_three_sets/plot_new.py > ff_three_sets/output/notebook.log 2>&1

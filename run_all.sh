@@ -15,4 +15,5 @@ export FF_PYTHON
 (cd neutron_fit; bash fitff 1 > results/GEn_fit.log 2>&1; "$FF_PYTHON" run_coverr.py 1 > results/GEn_lookup.log 2>&1)
 (cd neutron_fit; bash fitff 2 > results/GMn_fit.log 2>&1; "$FF_PYTHON" run_coverr.py 2 > results/GMn_lookup.log 2>&1)
 "$FF_PYTHON" sync_plot_inputs.py
+mkdir -p ff_three_sets/output
 "$FF_PYTHON" ff_three_sets/plot_new.py > ff_three_sets/output/notebook.log 2>&1

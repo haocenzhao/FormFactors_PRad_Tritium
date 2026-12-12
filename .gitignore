@@ -9,3 +9,6 @@ __pycache__/
 
 # Regenerated run logs
 *.log
+
+# Locally generated figure PDFs
+/ff_three_sets/output/pdf/*.pdf
