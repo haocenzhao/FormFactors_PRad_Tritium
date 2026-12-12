@@ -1,0 +1,31 @@
+{
+  "data_version": "GLOBFIT17 feb07, all rows retained",
+  "Tritium": "10 independent points with total errors",
+  "fit_settings": "unchanged from prior final version",
+  "fits": {
+    "GEn": {
+      "world_points": 38,
+      "Tritium_points": 0,
+      "normalizations": 0,
+      "chi2_total": 24.483739168157104,
+      "ndof": 41,
+      "ier": 2
+    },
+    "GMn": {
+      "world_points": 33,
+      "Tritium_points": 10,
+      "normalizations": 7,
+      "chi2_total": 34.28995024241634,
+      "ndof": 46,
+      "ier": 2
+    },
+    "proton": {
+      "Mainz": 657,
+      "world": 569,
+      "PRad": 66,
+      "polarization": 69,
+      "chi2_total": 1251.557330852887,
+      "ier": 2
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "proton": "proton_fit/results/z12/out_all_sumrules_leastsq_Q21000_z12_gb5_t0fix7.dat",
+  "GEn": "neutron_fit/results/z10/out_world_sumrules_leastsq_Q21000_z10_gb5_t0fix7_GEn.dat",
+  "GMn": "neutron_fit/results/z10/out_world_sumrules_leastsq_Q21000_z10_gb5_t0fix7_GMn.dat",
+  "sha256": {
+    "proton_lookup.dat": "70d738185d048f87f5b034704ecd638343614e2466e16e33b3334c0a56d870f7",
+    "GEn_lookup.dat": "2a73037020014f66b6cafd1a5fa8bcc81a211d71595721a0e55b4db8b795e97d",
+    "GMn_lookup_absolute.dat": "a312511ccd30d5d58d5d22ef3ed1f67cd067e591cb4ac4b82fd356e01c9a7476",
+    "GEn_lookup_absolute.dat": "2a73037020014f66b6cafd1a5fa8bcc81a211d71595721a0e55b4db8b795e97d",
+    "GMn_lookup.dat": "6316bfb0bd07bc9a0169333a79234ea19ec3e998a5bf370f58fc0290dc521060",
+    "Tritium_GMn_points.dat": "ffccb3f618ec10259bee78dfb44f44757378219960454ddd16d56b92c384f090",
+    "proton_calibrated.dat": "4202bab228f28b5ad229854c652d813ba20ed3faa0471f0d89f0c1f3c8af552b"
+  }
+}

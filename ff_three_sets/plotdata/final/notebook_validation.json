@@ -1,0 +1,15 @@
+{
+  "figures": 34,
+  "introduction_pages": 0,
+  "lookup_centers": "passed",
+  "neutron_direct_fit_errors": "passed",
+  "counts": {
+    "GEn_world": 38,
+    "GMn_world": 33,
+    "Tritium": 10,
+    "proton_polarization": 69
+  },
+  "world_color": "purple",
+  "Tritium_color": "blue",
+  "PNG_files": 0
+}

@@ -1,0 +1,5 @@
+#!/bin/bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+mkdir -p results/z12
+"${FF_PYTHON:-python3}" FF_sumrules_leastsq.py 1000 12 5 _t0fix7 results/z12/all_sumrules_leastsq_Q21000_z12_gb5_t0fix7.dat 1 final

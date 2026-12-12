@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+case "${1:-}" in
+  1) ff=GEn ;;
+  2) ff=GMn ;;
+  *) echo "Usage: bash fitff {1:GEn|2:GMn}" >&2; exit 2 ;;
+esac
+mkdir -p results/z10
+"${FF_PYTHON:-python3}" neut_FF_sumrules_leastsq.py 1000 10 "$1" _t0fix7 5 "results/z10/world_sumrules_leastsq_Q21000_z10_gb5_t0fix7_${ff}.dat" 1

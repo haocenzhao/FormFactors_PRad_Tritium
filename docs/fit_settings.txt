@@ -1,0 +1,54 @@
+最终版：proton World + PRad；neutron 2017 World + Tritium
+更新：2026-12-10
+
+本仓库包含独立运行所需的代码、输入、初值、最终结果和历史参考表。
+
+输入：
+  Proton：657 Mainz + 569 world 截面 + 69 极化 + 66 PRad 点，无 SBS。
+  GEn：完整 GLOBFIT17_gen_feb07.out，38 点。
+  GMn：完整 GLOBFIT17_gmn_feb07.out，33 点，加 10 个 Tritium 点。
+  之前讨论的两个首行点均保留，拟合和画图均从首行读取。
+  Tritium 每点误差为 sqrt(uncorr^2+corr^2)，按独立总误差点拟合。
+  GMn 的 7 组 world 归一化继续拟合，Tritium 无额外归一化参数。
+
+本次只更新 neutron world 数据版本，物理设置沿用之前最终版：
+  t0=-0.7 GeV^2，tcut=4*m_pi^2，bound=5，Q2max=1000 GeV^2，ftol=1e-14。
+  Proton kmax=12，rE=0.8409 +/- 0.0001 fm，rM=0.851 +/- 0.0001 fm。
+  Neutron kmax=10，rE2=-0.116 +/- 0.004 fm^2，rM=0.870 +/- 0.003 fm。
+  Neutron 系数先验仍作用于 6 个自由系数，本次未同时改为后期 kmax 系数约束。
+  原高 Q2 约束保留。初值来自各自 seeds/ 的存档 FF 系数，归一化从 1 启动。
+  每项本次重新运行一次并收敛；不使用已删除旧结果作初值。
+
+目录：
+  proton_fit/data/、seeds/、results/z12/：proton 输入、起点、最终 fit 与 out_ lookup。
+  neutron_fit/data/、seeds/、results/z10/：neutron 输入、起点、最终 fit/协方差及 lookup。
+  ff_three_sets/plot_new.py：当前正式绘图入口，完整 34 幅图。
+  ff_three_sets/plot_new.ipynb：与脚本同源的 notebook。
+  ff_three_sets/output/pdf/FormFactors_PRad_Tritium.pdf：34 页，无介绍页。
+  validation.json：最终拟合计数和收敛记录。
+
+绘图：
+  恢复交换前的配色：world 散点紫色，Tritium 散点蓝色。
+  恢复原点样式：marker=4 pt、黑边/误差棒=0.5 pt，World 端帽半宽=1.5 pt。
+  GEp/GMp 用圆点，GEn/GMn 和极化比值用方点；Tritium 用圆点、端帽半宽=2 pt。
+  PRad 是截面输入，现有 FF 图没有单独 PRad 散点；proton 曲线标为 World + PRad fit。
+  图注与用户提供的参考 PDF 一致，仅将 2019 改为 2018。
+  历史曲线：2018 fit (PLB)；world 散点：World data。
+  GEn 新曲线：World fit；GMn 新曲线：World + Tritium fit。
+  Tritium 散点：Tritium data (total error)。
+  蓝色混合曲线：2018 + updated GMn；flavor 新曲线：World + PRad + Tritium fit。
+  新中心值均读最终 lookup。neutron 误差直接读 fit lookup，不做平方差校准。
+  Proton 保留 sqrt(abs(old_total^2-old_fit^2+new_fit^2)) 误差约定。
+  派生量保留 notebook 的传播方式，不包含跨 FF 协方差。
+  比值分母过零处断开；分母误差区间含零时不显示线性传播误差带。
+  点显示发表值，不乘拟合后的归一化参数。原坐标范围保留。
+  不生成 PNG，仅保存合并 PDF。
+
+运行（从仓库根目录）：
+  python3 -m venv .venv
+  .venv/bin/python -m pip install -r requirements.txt
+  bash plot_only.sh     # 根据保存的最终结果重画
+  bash run_all.sh       # 重拟合、生成 lookup、重画；覆盖当前结果
+
+  直接运行绘图脚本：
+  .venv/bin/python ff_three_sets/plot_new.py
